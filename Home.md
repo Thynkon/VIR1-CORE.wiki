@@ -15,5 +15,9 @@ The **core** repo provides classes to connect to AWS servers, to log all interac
 ![Workflow diagram](https://github.com/Thynkon/VIR1-CORE/blob/master/doc/work_flow.svg)
 
 # Technologies
+## [Log4js](https://log4js-node.github.io/log4js-node)
+Since we need to log all actions, we have to create log files. Thanksfully, there already is a library created by the community called **logs4js** which was inspired by [log4j](https://logging.apache.org/log4j).
+
+The **FileLogger** class provided by this project was created by [Yannick Baudraz](https://github.com/yannickcpnv). **log4js** was chosen as the log library because it is one of the most popular nodejs log packages and it is under active development. Also, if we decide to store logs in a remote server, the migration process can be easily done as we can see [here](https://www.pnk.sh/courses/log4js-with-nodejs).
 
 # Action plan
