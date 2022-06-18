@@ -20,4 +20,10 @@ Since we need to log all actions, we have to create log files. Thanksfully, ther
 
 The **FileLogger** class provided by this project was created by [Yannick Baudraz](https://github.com/yannickcpnv). **log4js** was chosen as the log library because it is one of the most popular nodejs log packages and it is under active development. Also, if we decide to store logs in a remote server, the migration process can be easily done as we can see [here](https://www.pnk.sh/courses/log4js-with-nodejs).
 
-# Action plan
+# Decisions made
+## AwsCloudClientImpl's initialize method
+As you can see by checking the class diagram under **doc/class_diagram**, **AwsCloudClientImpl** needs a cloud region to connect to.
+
+In order to ensure the programs' reliability, we first check if the provided region is a valid one. AWS sdk provides a method called [describeRegions](https://docs.aws.amazon.com/AWSJavaScriptSDK/latest/AWS/EC2.html#describeRegions-property|link) that does exacly what we want. But, as you can see in [this article](https://dev.to/somedood/the-proper-way-to-write-async-constructors-in-javascript-1o8c), it is pretty complicated to have async constructors in javascript.
+
+So, we first call an static async method called **initialize** that will first check if a region exists and then return a **AwsCloudClientImpl** instance.
