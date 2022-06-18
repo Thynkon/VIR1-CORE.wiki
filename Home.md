@@ -24,6 +24,15 @@ The **FileLogger** class provided by this project was created by [Yannick Baudra
 ## AwsCloudClientImpl's initialize method
 As you can see by checking the class diagram under **doc/class_diagram**, **AwsCloudClientImpl** needs a cloud region to connect to.
 
-In order to ensure the programs' reliability, we first check if the provided region is a valid one. AWS sdk provides a method called [describeRegions](https://docs.aws.amazon.com/AWSJavaScriptSDK/latest/AWS/EC2.html#describeRegions-property|link) that does exacly what we want. But, as you can see in [this article](https://dev.to/somedood/the-proper-way-to-write-async-constructors-in-javascript-1o8c), it is pretty complicated to have async constructors in javascript.
+In order to ensure the programs' reliability, we first check if the provided region is a valid one. AWS sdk provides a method called [describeRegions](https://docs.aws.amazon.com/AWSJavaScriptSDK/latest/AWS/EC2.html#describeRegions-property|link) that does exactly what we want. But, as you can see in [this article](https://dev.to/somedood/the-proper-way-to-write-async-constructors-in-javascript-1o8c), it is pretty complicated to have async constructors in javascript.
 
 So, we first call an static async method called **initialize** that will first check if a region exists and then return a **AwsCloudClientImpl** instance.
+
+## Use of standard library instead of a library like jackson-js for de/serializing javascript objects
+The **readParam** method allows to inject a json file into an instance of a class. There are a lot of libraries like [jackson-js](https://github.com/pichillilorenzo/jackson-js) that provide powerful methods to de/serialize javascript objects.
+
+For example, the jackson-js library provides a [parse method](https://pichillilorenzo.github.io/jackson-js/latest/classes/databind.objectmapper.html#parse) that does exactly what we need. The problem is that it is written in typescript and that we need to provide a type to that method since it is a [generic one](https://www.typescriptlang.org/docs/handbook/2/generics.html). This is a problem since in javascript the **<T>** syntax is invalid.
+
+Also, I didn't find any kind of jackson-js documentation regarding javascript.
+
+Finally, I found out that the [Object.assign](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign) standard javascript method does what we need. Using a library like **jackson-js** would be too much as we only need to inject values to an instance.
